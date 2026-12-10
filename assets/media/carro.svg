@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" fill="none">
+  <defs>
+    <linearGradient id="body" x2="0" y2="1"><stop stop-color="#283d71"/><stop offset="1" stop-color="#091428"/></linearGradient>
+    <linearGradient id="track"><stop stop-color="#7593ff" stop-opacity="0"/><stop offset=".52" stop-color="#a3baff"/><stop offset="1" stop-color="#7593ff" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" stroke="#304974" opacity=".38"/></pattern>
+    <g id="wheel" stroke-width="2"><circle r="39" fill="#081426"/><circle r="33" stroke="#52699b"/><circle r="25" stroke="#9ab9ff"/><path d="M0-25V25M-24-7 24 7M-14 20l28-40m-33 5 38 30" stroke="#52699b"/><circle r="7" fill="#132348"/></g>
+  </defs>
+  <path d="M75 34h530v259H75z" fill="url(#grid)"/>
+  <path d="M45 266h590m-538 10h481" stroke="url(#track)"/>
+  <g stroke="#a3baff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M84 227v-37l21-23 85-14 63-48c11-7 31-10 52-11l104-1q37 1 62 22l55 40 43 12 26 23 7 36-26 13h-26a50 50 0 0 0-99 0H230a49 49 0 0 0-98 0h-26z" fill="url(#body)"/>
+    <path d="M210 154l54-39 40-9h104c24 1 36 8 51 18l38 30H210z" fill="#13284a"/>
+    <path d="m301 107-12 48-9 62m82-110 13 48-6 64m118-68-16 14 19 20M108 179l65-4h286m64-6 42 11 18 15 7 16m-342 6h188" stroke="#556da0"/>
+    <path d="M116 169 99 184l39-1 20-16zm436 6 17 6 17 15-30-3-17-13z" fill="#aacbff"/>
+    <path d="M302 173h21m74 0h20" stroke="#a3baff"/>
+    <use href="#wheel" x="181" y="225"/><use href="#wheel" x="501" y="225"/>
+  </g>
+</svg>
