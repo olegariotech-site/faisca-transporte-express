@@ -16,18 +16,21 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Imagem ilustrativa da Faísca Transporte Express com moto, Fiorino e caminhão em uma estrada noturna.">
   <title>Moto, Fiorino e Caminhões em Campinas | Faísca Transporte Express</title>
-  <link rel="icon" href="assets/media/marca/raio.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/media/marca/faisca-favicon.ico" sizes="any">
+  <link rel="icon" href="assets/media/marca/faisca-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/media/marca/faisca-apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="assets/css/site.css">
   <script type="module" src="assets/js/site.js"></script>
 </head>
 <body>
   <a class="skip" href="#inicio">Ir para o conteúdo</a>
   <div class="intro" aria-hidden="true" hidden>
-    <div class="intro-brand"><img src="assets/media/marca/raio.svg" alt="" width="74" height="74"><strong>FAÍSCA</strong><span>TRANSPORTE EXPRESS</span></div>
+    <img class="intro-art" data-src="assets/media/marca/faisca-abertura.webp" width="760" height="446" alt="">
   </div>
   <header class="header">
     <div class="wrap header-row">
-      <a class="brand" href="./"><img src="assets/media/marca/raio.svg" width="42" height="42" alt=""><span><strong>FAÍSCA</strong> <small>TRANSPORTE EXPRESS</small></span></a>
+      <a class="brand" href="./"><img src="assets/media/marca/faisca-logo-vetorial.svg" width="120" height="67" alt="Faísca Transporte Express"></a>
       <nav class="nav" aria-label="Principal">
         <a href="#solucoes">Soluções</a>
         <a href="#como-funciona">Como funciona</a>
@@ -63,7 +66,18 @@
         <a id="seletor-caminhao" data-vehicle="caminhao" href="#caminhao">Caminhões</a>
       </nav>
       <div class="vehicle" id="moto" data-panel>
-        <div class="vehicle-art"><img src="assets/media/moto/ilustracao.svg" alt="" width="680" height="330" loading="lazy"><span>Ilustração da modalidade</span></div>
+        <div class="moto-gallery" data-gallery role="group" aria-label="Galeria de motos">
+          <a class="gallery-stage" href="assets/media/moto/moto-principal-personalizada.webp" data-open-gallery aria-label="Ampliar imagem da moto">
+            <img src="assets/media/moto/moto-principal-personalizada.webp" alt="Moto azul personalizada com a marca Faísca no tanque e no baú" width="957" height="683" loading="lazy" decoding="async">
+            <span class="gallery-zoom">Ampliar imagem <span aria-hidden="true">+</span></span>
+          </a>
+          <div class="gallery-thumbnails" role="group" aria-label="Escolher imagem da moto">
+            <a href="assets/media/moto/moto-principal-personalizada.webp" data-gallery-item data-caption="Moto em destaque" aria-label="Moto em destaque" aria-current="true"><img src="assets/media/moto/moto-principal-personalizada.webp" alt="Moto azul personalizada com a marca Faísca no tanque e no baú" width="957" height="683" loading="lazy" decoding="async"></a>
+            <a href="assets/media/moto/moto-frota-personalizada.webp" data-gallery-item data-caption="Motos lado a lado" aria-label="Motos lado a lado"><img src="assets/media/moto/moto-frota-personalizada.webp" alt="Motos lado a lado em uma simulação de personalização da frota" width="573" height="311" loading="lazy" decoding="async"></a>
+            <a href="assets/media/moto/moto-urbana-personalizada.webp" data-gallery-item data-caption="Moto em cenário urbano" aria-label="Moto em cenário urbano"><img src="assets/media/moto/moto-urbana-personalizada.webp" alt="Moto com a identidade visual da Faísca em cenário urbano" width="573" height="366" loading="lazy" decoding="async"></a>
+          </div>
+          <p class="gallery-note">Simulações de personalização visual.</p>
+        </div>
         <div class="vehicle-info">
           <h3>Moto</h3><p>Serviço de motoboy em Campinas e região para documentos e volumes compactos.</p>
           <p class="examples"><strong>Exemplos de uso</strong>Documentos, malotes e peças pequenas.</p>
@@ -142,6 +156,33 @@
       </div>
     </section>
 
+    <section class="section motion-section" id="em-movimento" aria-labelledby="motion-title">
+      <div class="wrap">
+        <p class="section-label">Faísca em Movimento</p>
+        <h2 id="motion-title">Confiança em cada entrega.</h2>
+        <p class="section-copy">Conheça diferentes possibilidades de transporte, coleta e entrega com a Faísca.</p>
+        <p class="gallery-note" id="delivery-note">Simulações ilustrativas de coleta e entrega.</p>
+        <div class="delivery-grid" data-gallery role="group" aria-describedby="delivery-note">
+          <a href="assets/media/entregas/entrega-caixa-simulacao.webp" data-gallery-item>
+            <img src="assets/media/entregas/entrega-caixa-simulacao.webp" alt="Simulação de entrega de caixa" width="367" height="334" loading="lazy" decoding="async">
+            <span>Caixas</span>
+          </a>
+          <a href="assets/media/entregas/entrega-documentos-simulacao.webp" data-gallery-item>
+            <img src="assets/media/entregas/entrega-documentos-simulacao.webp" alt="Simulação de entrega de documentos" width="366" height="334" loading="lazy" decoding="async">
+            <span>Documentos</span>
+          </a>
+          <a href="assets/media/entregas/entrega-volume-longo-simulacao.webp" data-gallery-item>
+            <img src="assets/media/entregas/entrega-volume-longo-simulacao.webp" alt="Simulação de transporte de volume comprido" width="393" height="334" loading="lazy" decoding="async">
+            <span>Volumes compridos</span>
+          </a>
+          <a href="assets/media/entregas/entrega-volumes-simulacao.webp" data-gallery-item>
+            <img src="assets/media/entregas/entrega-volumes-simulacao.webp" alt="Simulação de entrega de volumes variados" width="392" height="334" loading="lazy" decoding="async">
+            <span>Volumes variados</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section wrap contact" id="contato" aria-labelledby="contact-title">
       <div><p class="section-label">Região de atendimento</p><h2 id="contact-title">Campinas e região.</h2><p class="section-copy">Inclua origem e destino no pedido para consultar a disponibilidade da sua rota.</p></div>
       <div class="contact-actions"><a class="button primary" href="#cotacao">Solicitar cotação <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="button secondary" href="https://www.instagram.com/transporte_campinasf/" rel="noreferrer">Instagram da Faísca <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
@@ -149,10 +190,21 @@
   </main>
   <footer class="footer">
     <div class="wrap footer-row">
-      <a class="brand" href="./"><img src="assets/media/marca/raio.svg" width="36" height="36" alt=""><span><strong>FAÍSCA</strong> <small>TRANSPORTE EXPRESS</small></span></a>
+      <a class="brand" href="./"><img src="assets/media/marca/faisca-logo-vetorial.svg" width="120" height="67" alt="Faísca Transporte Express"></a>
       <a href="privacidade.html">Política de privacidade</a>
       <span>Desenvolvido por <a href="https://olegariotech.com.br/" rel="noreferrer">OLEGARIO TECH</a>.</span>
     </div>
   </footer>
+  <dialog class="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-toolbar">
+      <button type="button" class="button secondary lightbox-close" autofocus>Fechar <span aria-hidden="true">×</span></button>
+    </div>
+    <img class="lightbox-image" alt="">
+    <div class="lightbox-controls">
+      <button type="button" class="button secondary lightbox-prev" aria-label="Imagem anterior">←</button>
+      <p id="lightbox-caption" aria-live="polite"></p>
+      <button type="button" class="button secondary lightbox-next" aria-label="Próxima imagem">→</button>
+    </div>
+  </dialog>
 </body>
 </html>

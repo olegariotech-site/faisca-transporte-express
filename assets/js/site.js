@@ -1,9 +1,28 @@
 import { whatsapp } from './config.js';
 
+import './gallery.js';
+
 const intro = document.querySelector('.intro');
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  intro.hidden = false;
-  window.setTimeout(() => { intro.hidden = true; }, 990);
+if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const art = intro.querySelector('img');
+  const interaction = new AbortController();
+  const options = { signal: interaction.signal, once: true, passive: true };
+  const dismiss = () => {
+    intro.hidden = true;
+    interaction.abort();
+  };
+
+  window.addEventListener('pointerdown', dismiss, options);
+  window.addEventListener('keydown', dismiss, options);
+  const cutoff = window.setTimeout(dismiss, 1100);
+  art.fetchPriority = 'low';
+  art.addEventListener('load', () => {
+    if (interaction.signal.aborted) return;
+    window.clearTimeout(cutoff);
+    intro.hidden = false;
+    window.setTimeout(dismiss, 1950);
+  }, { once: true });
+  art.src = art.dataset.src;
 }
 
 const tabs = [...document.querySelectorAll('[data-vehicle]')];
