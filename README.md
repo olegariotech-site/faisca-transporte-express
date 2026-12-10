@@ -1,6 +1,6 @@
 # Faísca Transporte Express
 
-OT Transport V0.1.1 · Electric Motion Experience. Demonstração estática por OLEGARIO TECH.
+OT Transport V0.2 · Electric Motion Experience. Demonstração estática por OLEGARIO TECH.
 
 ## Revisão local
 
@@ -11,7 +11,7 @@ O HTML mantém o conteúdo e as modalidades navegáveis sem JavaScript. A cotaç
 ## Atualização
 
 - Textos, exemplos de uso e modalidades ficam em `index.html`. Ao incluir uma modalidade, mantenha o mesmo identificador na navegação da garagem, no painel, no CTA e na opção do formulário.
-- Ilustrações e arte conceitual ficam em `assets/media/`. As peças atuais são ilustrativas. O logotipo é provisório.
+- Ilustrações e arte conceitual ficam em `assets/media/`. As mídias dos veículos e das entregas desta demonstração são ilustrativas.
 - A integração desativada fica em `assets/js/config.js`. O número homologado precisa ser configurado no formato E.164 (só dígitos), com ativação explicitamente autorizada.
 
 ## Publicação
@@ -29,9 +29,15 @@ Os caminhos abaixo são referências estáticas. Para trocar uma imagem, substit
 | Moto | `assets/media/moto/ilustracao.svg` | 680 × 330 |
 | Fiorino | `assets/media/fiorino/ilustracao.svg` | 680 × 330 |
 | Caminhões | `assets/media/caminhoes/ilustracao.svg` | 680 × 330 |
-| Marca provisória | `assets/media/marca/raio.svg` | Quadrado |
+| Marca oficial | `assets/media/marca/faisca-logo-vetorial.svg` | Versão vetorial do kit |
 | Identidade social | `assets/media/social/compartilhamento.webp` | 1200 × 630. Atualize a URL absoluta se o endereço de demonstração mudar. |
 
 ### Páginas futuras
 
 As seções atuais concentram o conteúdo de motoboy, frete com Fiorino e transporte de cargas em Campinas. Quando forem autorizadas páginas próprias, use `/motoboy-campinas/`, `/frete-fiorino-campinas/` e `/transporte-cargas-campinas/` abaixo da base de hospedagem. As páginas podem reutilizar os diretórios de mídia e a folha de estilos. Os painéis atuais mantêm seus endereços de navegação `#moto`, `#fiorino` e `#caminhao`. A indexação e a inclusão em sitemap dependem da liberação de produção.
+
+### Galerias da V0.2
+
+A vitrine de motos usa os três WebPs em `assets/media/moto/`. Cada miniatura tem um link para o arquivo, texto alternativo e legenda. Se mudar a primeira foto, atualize também o link e a imagem em destaque. A seção Faísca em Movimento usa os quatro WebPs em `assets/media/entregas/`. Para incluir uma foto, acrescente um link com `data-gallery-item`, imagem e legenda. A navegação do ampliador segue a ordem dos links.
+
+Mantenha a identificação de simulação nas galerias até trocar o material por fotografias documentais homologadas. O cabeçalho, o rodapé, a abertura e os ícones usam os arquivos do kit em `assets/media/marca/`.
