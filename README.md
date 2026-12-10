@@ -1,6 +1,6 @@
 # Faísca Transporte Express
 
-OT Transport V0.1 · Electric Motion Experience. Demonstração estática por OLEGARIO TECH.
+OT Transport V0.1.1 · Electric Motion Experience. Demonstração estática por OLEGARIO TECH.
 
 ## Revisão local
 
@@ -17,3 +17,21 @@ O HTML mantém o conteúdo e as modalidades navegáveis sem JavaScript. A cotaç
 ## Publicação
 
 A branch e a PR servem para revisão. A demonstração no GitHub Pages depende de autorização específica. As páginas usam `noindex,nofollow`. A diretiva é de indexação e não restringe acesso. A versão definitiva depende da homologação dos dados operacionais, da marca e da política de privacidade, além da decisão sobre ativação de WhatsApp e indexação.
+
+### Mídias substituíveis
+
+Os caminhos abaixo são referências estáticas. Para trocar uma imagem, substitua o arquivo correspondente mantendo a proporção do espaço. Se o formato, o caminho ou as dimensões mudarem, atualize também os atributos da imagem em `index.html` e os metadados Open Graph quando aplicável. Mantenha o aviso de imagem ilustrativa até homologar a mídia e seus direitos.
+
+| Uso | Arquivo | Proporção ou dimensões |
+| --- | --- | --- |
+| Hero desktop | `assets/media/hero/desktop.webp` | 1440 × 960. Reserve a esquerda para texto e CTAs. |
+| Hero compacto | `assets/media/hero/mobile.webp` | 800 × 410. Mantenha as três modalidades visíveis no mesmo enquadramento. |
+| Moto | `assets/media/moto/ilustracao.svg` | 680 × 330 |
+| Fiorino | `assets/media/fiorino/ilustracao.svg` | 680 × 330 |
+| Caminhões | `assets/media/caminhoes/ilustracao.svg` | 680 × 330 |
+| Marca provisória | `assets/media/marca/raio.svg` | Quadrado |
+| Identidade social | `assets/media/social/compartilhamento.webp` | 1200 × 630. Atualize a URL absoluta se o endereço de demonstração mudar. |
+
+### Páginas futuras
+
+As seções atuais concentram o conteúdo de motoboy, frete com Fiorino e transporte de cargas em Campinas. Quando forem autorizadas páginas próprias, use `/motoboy-campinas/`, `/frete-fiorino-campinas/` e `/transporte-cargas-campinas/` abaixo da base de hospedagem. As páginas podem reutilizar os diretórios de mídia e a folha de estilos. Os painéis atuais mantêm seus endereços de navegação `#moto`, `#fiorino` e `#caminhao`. A indexação e a inclusão em sitemap dependem da liberação de produção.
