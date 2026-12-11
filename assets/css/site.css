@@ -53,8 +53,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(580px, 48vw, 700px); background: var(--night); overflow: hidden; border-bottom: 1px solid #254467; }
 .hero-media, .hero::after { position: absolute; inset: 0; z-index: -1; }
-.hero-media { left: 11%; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.hero-media { inset: auto 0 6% 6%; aspect-ratio: 3; mask-image: linear-gradient(180deg, transparent, #000 18%, #000 85%, transparent); }
+.hero-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .hero::after { content: ""; background: linear-gradient(90deg, #050914 0%, #050914ec 21%, #050914b0 33%, #05091438 45%, transparent 62%), linear-gradient(0deg, #050918 0%, transparent 28%); }
 .hero-content { padding-block: 5rem 4rem; }
 .hero h1 { max-width: 13ch; font-size: clamp(3.4rem, 6.1vw, 6rem); line-height: .98; letter-spacing: -.075em; font-weight: 890; }
@@ -97,12 +97,12 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
 .text-link:hover { color: var(--white); }
 
 /* The photo links also open the original media when JavaScript is unavailable. */
-.moto-gallery { min-width: 0; display: grid; align-content: start; gap: .7rem; padding: .8rem; border-right: 1px solid var(--line); background: #071226; }
+.vehicle-gallery { min-width: 0; display: grid; align-content: start; gap: .7rem; padding: .8rem; border-right: 1px solid var(--line); background: #071226; }
 .gallery-stage { position: relative; display: block; overflow: hidden; border-radius: 5px; background: #030919; }
 .gallery-stage img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .gallery-zoom { position: absolute; right: .65rem; bottom: .65rem; display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .6rem; border: 1px solid #506581; border-radius: 4px; background: #050c20ed; color: var(--white); font-size: .8rem; font-weight: 700; }
 .gallery-zoom span { color: var(--ice); font-size: 1.1rem; line-height: 1; }
-.gallery-thumbnails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.gallery-thumbnails { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .55rem; }
 .gallery-thumbnails a { display: block; overflow: hidden; border: 2px solid #415674; border-radius: 5px; }
 .gallery-thumbnails a:hover, .gallery-thumbnails [aria-current="true"] { border-color: var(--ice); }
 .gallery-thumbnails img { width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; }
@@ -188,7 +188,7 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
   .hero h1 { max-width: none; font-size: clamp(2.62rem, 8.9vw, 4rem); }
   .hero-content > p { margin-top: .7rem; font-size: 1rem; }
   .hero-actions { gap: .5rem; margin-top: .85rem; }
-  .hero-media { position: relative; inset: auto; display: block; z-index: auto; }
+  .hero-media { position: relative; inset: auto; display: block; z-index: auto; aspect-ratio: auto; mask-image: none; }
   .hero-media img { height: auto; max-height: 330px; object-fit: contain; }
   .hero::after { display: none; }
 }
@@ -201,7 +201,7 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
   .header-cta { grid-area: 1 / 2; padding: .52rem .61rem; font-size: .77rem; }
   .nav { grid-column: 1 / -1; justify-content: space-between; gap: .5rem; border-top: 1px solid #25354d; }
   .nav a { display: inline-flex; align-items: center; min-height: 40px; font-size: .8rem; }
-  .moto-gallery { border-right: 0; border-bottom: 1px solid var(--line); }
+  .vehicle-gallery { border-right: 0; border-bottom: 1px solid var(--line); }
   .delivery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
   .hero-actions { flex-direction: column; align-items: flex-start; }
   .hero-actions .button { width: min(100%, 270px); justify-content: space-between; }
