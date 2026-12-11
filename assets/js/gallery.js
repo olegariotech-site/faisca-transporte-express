@@ -12,9 +12,9 @@ function showImage(index) {
   image.src = item.href;
   image.alt = thumbnail.alt;
   const label = item.dataset.caption ?? item.textContent.trim();
-  const category = item.closest('.moto-gallery')
+  const category = item.dataset.simulation ?? (item.closest('.vehicle-gallery')
     ? 'Simulação de personalização visual'
-    : 'Simulação ilustrativa';
+    : 'Simulação ilustrativa');
   caption.textContent = `${label} · ${category} · ${currentIndex + 1}/${currentItems.length}`;
 }
 
