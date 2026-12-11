@@ -1,29 +1,8 @@
-import { whatsapp } from './config.js';
+import { whatsappUrl } from './config.js';
 
+import './intro.js';
 import './gallery.js';
-
-const intro = document.querySelector('.intro');
-if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const art = intro.querySelector('img');
-  const interaction = new AbortController();
-  const options = { signal: interaction.signal, once: true, passive: true };
-  const dismiss = () => {
-    intro.hidden = true;
-    interaction.abort();
-  };
-
-  window.addEventListener('pointerdown', dismiss, options);
-  window.addEventListener('keydown', dismiss, options);
-  const cutoff = window.setTimeout(dismiss, 1100);
-  art.fetchPriority = 'low';
-  art.addEventListener('load', () => {
-    if (interaction.signal.aborted) return;
-    window.clearTimeout(cutoff);
-    intro.hidden = false;
-    window.setTimeout(dismiss, 1950);
-  }, { once: true });
-  art.src = art.dataset.src;
-}
+import './whatsapp.js';
 
 const tabs = [...document.querySelectorAll('[data-vehicle]')];
 const panels = [...document.querySelectorAll('[data-panel]')];
@@ -80,11 +59,11 @@ window.addEventListener('hashchange', selectFromHash);
 const form = document.querySelector('#quote-form');
 const mode = document.querySelector('#modalidade');
 const fields = [
+  ['Modalidade', mode],
   ['Cidade de origem', document.querySelector('#origem')],
   ['Cidade de destino', document.querySelector('#destino')],
-  ['Modalidade', mode],
-  ['Descrição da mercadoria', document.querySelector('#mercadoria')],
   ['Data desejada', document.querySelector('#data-desejada')],
+  ['Descrição da mercadoria', document.querySelector('#mercadoria')],
   ['Observações', document.querySelector('#observacoes')],
 ];
 
@@ -94,8 +73,6 @@ const placeholder = document.querySelector('#summary-placeholder');
 const quoteStatus = document.querySelector('#quote-status');
 const copyButton = document.querySelector('#copy-quote');
 const whatsappButton = document.querySelector('#whatsapp-quote');
-const whatsappNote = document.querySelector('#whatsapp-note');
-const whatsappReady = whatsapp.enabled && /^[1-9]\d{7,14}$/.test(whatsapp.number);
 let summary = '';
 
 function clearSummary() {
@@ -139,8 +116,8 @@ form.addEventListener('submit', event => {
     let value = field.value.trim();
     if (field === mode) value = mode.selectedOptions[0].textContent;
     if (field.type === 'date') value = value.split('-').reverse().join('/');
-    return [label, value || 'Sem observações'];
-  });
+    return [label, value];
+  }).filter(([, value]) => value);
 
   summaryData.replaceChildren();
   for (const [label, value] of entries) {
@@ -151,13 +128,17 @@ form.addEventListener('submit', event => {
     summaryData.append(term, description);
   }
 
-  summary = ['Solicitação de cotação — Faísca Transporte Express',
-    ...entries.map(([label, value]) => label + ': ' + value)].join('\n');
+  summary = [
+    'Olá, Faísca Transporte Express!',
+    'Gostaria de solicitar uma cotação pelo site.',
+    entries.map(([label, value]) => label + ': ' + value).join('\n'),
+    'Aguardo retorno sobre disponibilidade e orçamento. Obrigado!',
+  ].join('\n\n');
   placeholder.hidden = true;
   summaryData.hidden = false;
   copyButton.hidden = false;
-  whatsappButton.disabled = !whatsappReady;
-  quoteStatus.textContent = 'Resumo pronto para revisar e copiar.';
+  whatsappButton.disabled = false;
+  quoteStatus.textContent = 'Resumo pronto para revisão.';
   summaryTitle.focus();
 });
 
@@ -179,16 +160,9 @@ copyButton.addEventListener('click', async () => {
   }
 });
 
-if (whatsappReady) {
-  whatsappNote.textContent = 'Confira seu resumo antes de abrir o WhatsApp.';
-  whatsappButton.addEventListener('click', () => {
-    if (!summary) return;
-
-    const url = new URL('https://wa.me/' + whatsapp.number);
-    url.searchParams.set('text', summary);
-    window.open(url, '_blank', 'noopener,noreferrer');
-  });
-}
+whatsappButton.addEventListener('click', () => {
+  if (summary) window.open(whatsappUrl(summary), '_blank', 'noopener,noreferrer');
+});
 
 document.querySelector('#quote-fallback').hidden = true;
 document.querySelector('#quote-experience').hidden = false;

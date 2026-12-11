@@ -50,6 +50,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .header-cta { border: 1px solid #2386ad; padding: .6rem .85rem; border-radius: 5px; white-space: nowrap; }
 .header-cta .cta-icon { margin-left: .45em; color: var(--ice); vertical-align: -.15em; }
 .header-cta:hover { border-color: var(--cyan); background: #0b213b; }
+.header-row noscript:has(.header-cta) { display: contents; }
 
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(580px, 48vw, 700px); background: var(--night); overflow: hidden; border-bottom: 1px solid #254467; }
 .hero-media, .hero::after { position: absolute; inset: 0; z-index: -1; }
@@ -62,6 +63,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero-content > p { max-width: 37ch; margin-top: 1.45rem; color: #e1e9f3; font-size: clamp(1.08rem, 2vw, 1.38rem); line-height: 1.42; }
 .hero-caption { position: absolute; right: max(18px, calc((100% - 1200px) / 2)); bottom: .8rem; color: #d8e7f8; background: #061022db; border-radius: 3px; padding: .18rem .4rem; font-size: .68rem; }
 .hero-actions, .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.hero-whatsapp { padding-inline: .3rem; font-size: .87rem; }
 .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: .9rem; padding: .68rem 1.05rem; border: 1px solid transparent; border-radius: 5px; font-size: .87rem; font-weight: 770; line-height: 1.25; text-decoration: none; transition: background-color .18s, border-color .18s, color .18s; }
 .cta-icon { width: .95em; height: .95em; flex: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .primary { background: var(--cyan); color: #020b1d; }
@@ -166,15 +168,100 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
 .footer .brand img { width: 105px; }
 .footer a:not(.brand) { text-underline-offset: .22em; }
 
+.whatsapp-float {
+  position: fixed;
+  z-index: 3;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #25d366;
+  border-radius: 50%;
+  background: #08231d;
+  box-shadow: 0 4px 16px #0007;
+  transition: opacity .24s ease-out, background-color .18s;
+}
+.whatsapp-float:hover { background: #0e382b; }
+.whatsapp-float[data-obscured], body:has(.intro:not([hidden])) .whatsapp-float,
+body:has(dialog[open]) .whatsapp-float { opacity: 0; visibility: hidden; pointer-events: none; }
 .utility-page { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+.utility-page:has(.whatsapp-float:not([hidden])) { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 .utility { max-width: 780px; }
 .utility h2 { margin-top: 1.6rem; font-size: 1.5rem; }
 .utility p:not(.section-label) { margin-top: .8rem; color: var(--silver); }
 .utility .button { margin-top: 1.6rem; }
 .utility h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); letter-spacing: -.06em; line-height: 1.04; }
-.intro { pointer-events: none; position: fixed; z-index: 4; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, #08163b, #040819 74%); animation: intro-out 1.9s ease-in both; }
-.intro-art { width: min(85vw, 640px); max-height: 70vh; height: auto; object-fit: contain; }
-@keyframes intro-out { 0%, 72% { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+.intro {
+  --thunder-duration: 2.3s;
+  pointer-events: none;
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0a1840, #050b30 54%, #040819 100%);
+  animation: thunder-out var(--thunder-duration) ease-in both;
+}
+.intro-bolt {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(7rem, 18vw, 13rem);
+  height: 50%;
+  transform-origin: top center;
+  filter: drop-shadow(0 0 5px #00d9ff) drop-shadow(0 0 15px #005bff);
+  animation: thunder-strike var(--thunder-duration) ease-out both;
+}
+.intro-strike { stroke: #dcfaff; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.intro-branches { stroke: #00d9ff; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .55; }
+.intro-impact {
+  position: absolute;
+  width: min(72vw, 34rem);
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse, #00d9ff55, #005bff28 31%, transparent 68%);
+  animation: thunder-impact var(--thunder-duration) ease-out both;
+}
+.intro-art {
+  --signature: url('../media/marca/faisca-logo-vetorial.svg');
+  position: relative;
+  width: min(83vw, 76vh, 40rem);
+  aspect-ratio: 120 / 67;
+  background: var(--signature) center / contain no-repeat;
+  animation: thunder-reveal var(--thunder-duration) ease-out both;
+}
+.intro-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask: var(--signature) center / contain no-repeat;
+  overflow: hidden;
+  background: linear-gradient(105deg, transparent 42%, #c4ccd86b 49%, #ddfaffba 50%, #00d9ff49 52%, transparent 58%) -100% 0 / 210% 100%;
+  animation: thunder-reflection var(--thunder-duration) ease-out both;
+}
+@keyframes thunder-out { 0%, 74% { opacity: 1; } to { opacity: 0; } }
+@keyframes thunder-strike {
+  0%, 13% { opacity: 0; transform: translateX(-50%) scaleY(.03); }
+  16% { opacity: .8; }
+  23% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+  37%, 100% { opacity: 0; transform: translateX(-50%) scaleY(1); }
+}
+@keyframes thunder-impact {
+  0%, 19% { opacity: 0; transform: scale(.25); }
+  26% { opacity: .75; }
+  54%, 100% { opacity: 0; transform: scale(1.25); }
+}
+@keyframes thunder-reveal {
+  0%, 29% { opacity: 0; transform: scale(.96); }
+  53%, 100% { opacity: 1; transform: scale(1); }
+}
+@keyframes thunder-reflection {
+  0%, 36% { opacity: 0; background-position: 100% 0; }
+  48% { opacity: .8; }
+  71%, 100% { opacity: 0; background-position: 0 0; }
+}
 @keyframes panel-in { from { opacity: .5; } to { opacity: 1; } }
 
 @media (max-width: 1050px) {
@@ -203,8 +290,10 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
   .nav a { display: inline-flex; align-items: center; min-height: 40px; font-size: .8rem; }
   .vehicle-gallery { border-right: 0; border-bottom: 1px solid var(--line); }
   .delivery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
-  .hero-actions { flex-direction: column; align-items: flex-start; }
-  .hero-actions .button { width: min(100%, 270px); justify-content: space-between; }
+  .hero-actions { display: grid; grid-template-columns: max-content max-content; align-items: center; justify-content: start; }
+  .hero-actions .primary { grid-column: 1 / -1; width: min(100%, 270px); justify-content: space-between; }
+  .hero-actions .secondary { padding-inline: .65rem; gap: .4rem; }
+  .hero:has(.hero-whatsapp:not([hidden])) .hero-caption { right: calc(84px + env(safe-area-inset-right, 0px)); }
   .vehicle { grid-template-columns: 1fr; min-height: 0; }
   .vehicle-art { border-right: 0; border-bottom: 1px solid var(--line); }
   .vehicle-art img { padding: 0 .6rem; height: auto; }
