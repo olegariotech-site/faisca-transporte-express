@@ -32,7 +32,12 @@
 <body>
   <a class="skip" href="#inicio">Ir para o conteúdo</a>
   <div class="intro" aria-hidden="true" hidden>
-    <img class="intro-art" data-src="assets/media/marca/faisca-abertura.webp" width="760" height="446" alt="">
+    <svg class="intro-bolt" viewBox="0 0 160 360" preserveAspectRatio="none" fill="none" focusable="false">
+      <path class="intro-branches" d="M88 101 59 117 53 143 25 153m67 11 29 13 9 29 23 10M65 226l-29 24-3 23-19 20m82-14 23 18 10 28"/>
+      <path class="intro-strike" d="M102 0 78 47l19 23-9 31-24 33 28 30-10 35-17 27 31 53-16 26v55"/>
+    </svg>
+    <div class="intro-impact"></div>
+    <div class="intro-art"></div>
   </div>
   <header class="header">
     <div class="wrap header-row">
@@ -42,7 +47,8 @@
         <a href="#como-funciona">Como funciona</a>
         <a href="#contato">Contato</a>
       </nav>
-      <a class="header-cta" href="#cotacao">Pedir cotação <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      <a class="header-cta" data-whatsapp="general" hidden>WhatsApp <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      <noscript><a class="header-cta" href="#cotacao">Pedir cotação</a></noscript>
     </div>
   </header>
   <main id="inicio" tabindex="-1">
@@ -53,6 +59,7 @@
         <div class="hero-actions">
           <a class="button primary" href="#cotacao">Solicitar cotação <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
           <a class="button secondary" href="#solucoes">Conhecer nossas soluções <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></a>
+          <a class="text-link hero-whatsapp" data-whatsapp="general" hidden>WhatsApp</a>
         </div>
       </div>
       <picture class="hero-media">
@@ -88,6 +95,7 @@
           <h3>Moto</h3><p>Serviço de motoboy em Campinas e região para documentos e volumes compactos.</p>
           <p class="examples"><strong>Exemplos de uso</strong>Documentos, malotes e peças pequenas.</p>
           <a class="button primary" data-quote-vehicle="moto" href="#cotacao">Cotar transporte de moto <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+          <a class="text-link" data-whatsapp="moto" hidden>WhatsApp para Moto</a>
         </div>
       </div>
       <div class="vehicle vehicle-fiorino" id="fiorino" data-panel>
@@ -106,6 +114,7 @@
           <h3>Fiorino</h3><p>Frete com Fiorino em Campinas e região para mercadorias e volumes intermediários que pedem um compartimento fechado.</p>
           <p class="examples"><strong>Exemplos de uso</strong>Caixas de mercadorias, materiais de escritório e peças embaladas.</p>
           <a class="button primary" data-quote-vehicle="fiorino" href="#cotacao">Cotar frete com Fiorino <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+          <a class="text-link" data-whatsapp="fiorino" hidden>WhatsApp para Fiorino</a>
         </div>
       </div>
       <div class="vehicle vehicle-truck" id="caminhao" data-panel>
@@ -125,6 +134,7 @@
           <h3>Caminhões</h3><p>Transporte de cargas em Campinas e região para mercadorias de maior volume, sob consulta.</p>
           <p class="examples"><strong>Exemplos de uso</strong>Lotes de caixas e materiais volumosos.</p>
           <a class="button primary" data-quote-vehicle="caminhao" href="#cotacao">Cotar transporte com caminhões <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+          <a class="text-link" data-whatsapp="caminhao" hidden>WhatsApp para Caminhões</a>
         </div>
       </div>
     </section>
@@ -145,7 +155,7 @@
             <div class="field full"><label for="observacoes">Observações <span>(opcional)</span></label><textarea id="observacoes" rows="2" maxlength="400" aria-describedby="quote-privacy"></textarea></div>
             <div class="full form-actions">
               <button type="submit" class="button primary">Gerar resumo <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></button>
-              <p id="quote-privacy">Os dados ficam nesta página. Evite incluir informações pessoais.</p>
+              <p id="quote-privacy">Os campos ficam no navegador até você abrir o WhatsApp. Evite incluir informações pessoais.</p>
             </div>
           </form>
           <aside class="summary" aria-labelledby="summary-title">
@@ -155,8 +165,8 @@
             <p class="status" id="quote-status" role="status"></p>
             <div class="summary-actions">
               <button type="button" id="copy-quote" class="button secondary" hidden>Copiar resumo</button>
-              <button type="button" id="whatsapp-quote" class="button secondary" aria-describedby="whatsapp-note" disabled>Enviar pelo WhatsApp</button>
-              <p id="whatsapp-note">Envio indisponível nesta demonstração.</p>
+              <button type="button" id="whatsapp-quote" class="button secondary" aria-describedby="whatsapp-note" disabled>Enviar cotação pelo WhatsApp</button>
+              <p id="whatsapp-note">Revise o resumo e confirme o envio no WhatsApp.</p>
             </div>
           </aside>
         </div>
@@ -212,15 +222,19 @@
 
     <section class="section wrap contact" id="contato" aria-labelledby="contact-title">
       <div><p class="section-label">Região de atendimento</p><h2 id="contact-title">Campinas e região.</h2><p class="section-copy">Inclua origem e destino no pedido para consultar a disponibilidade da sua rota.</p></div>
-      <div class="contact-actions"><a class="button primary" href="#cotacao">Solicitar cotação <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="button secondary" href="https://www.instagram.com/transporte_campinasf/" rel="noreferrer">Instagram da Faísca <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+      <div class="contact-actions"><a class="button primary" href="#cotacao">Solicitar cotação <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="button secondary" href="https://www.instagram.com/transporte_campinasf/" rel="noreferrer">Instagram da Faísca <svg class="cta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a class="text-link" data-whatsapp="general" hidden>Falar pelo WhatsApp</a></div>
     </section>
   </main>
   <footer class="footer">
     <div class="wrap footer-row">
       <a class="brand" href="./"><img src="assets/media/marca/faisca-logo-vetorial.svg" width="120" height="67" alt="Faísca Transporte Express"></a>
+      <a data-whatsapp="general" hidden>WhatsApp da Faísca</a>
       <a href="privacidade.html">Política de privacidade</a>
       <span>Desenvolvido por <a href="https://olegariotech.com.br/" rel="noreferrer">OLEGARIO TECH</a>.</span>
     </div>
+    <a class="whatsapp-float" data-whatsapp="general" aria-label="Fale com a Faísca pelo WhatsApp" hidden>
+      <img src="assets/media/marca/whatsapp-glyph-green.svg" width="30" height="30" alt="">
+    </a>
   </footer>
   <dialog class="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-toolbar">
