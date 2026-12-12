@@ -1,7 +1,9 @@
 import { whatsapp, whatsappUrl } from './config.js';
 
 for (const link of document.querySelectorAll('[data-whatsapp]')) {
-  link.href = whatsappUrl(whatsapp.messages[link.dataset.whatsapp]);
+  const message = whatsapp.messages[link.dataset.whatsapp];
+  if (typeof message !== 'string') continue;
+  link.href = whatsappUrl(message);
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.hidden = false;
@@ -13,7 +15,8 @@ const floating = document.querySelector('.whatsapp-float');
 if (floating && 'IntersectionObserver' in window) {
   const protectedAreas = document.querySelectorAll(
     '.header, .hero-caption, .quote-grid, .garage-controls, .gallery-stage, ' +
-    '.gallery-thumbnails, .delivery-grid, .footer, a, button'
+    '.gallery-thumbnails, .delivery-grid, .footer, a, button, summary, input, textarea, select, figcaption, ' +
+    '.guide, .service-opening .section, .faq, .utility, .vehicle-info, .business .section-copy'
   );
   let observer;
 
