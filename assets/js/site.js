@@ -59,6 +59,27 @@ selectVehicle('moto');
 selectFromHash();
 window.addEventListener('hashchange', selectFromHash);
 
+// Reopening the same fragment after switching tabs does not fire hashchange.
+for (const link of document.querySelectorAll('.quick a:not([data-quote-vehicle])')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    selectFromHash();
+    garageControls.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+  });
+}
+
+const flow = document.querySelector('.flow ol');
+if (flow && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const pulse = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    flow.classList.add('energized');
+    pulse.disconnect();
+  }, { threshold: .2 });
+  pulse.observe(flow);
+}
+
 const form = document.querySelector('#quote-form');
 const mode = document.querySelector('#modalidade');
 const fields = [
