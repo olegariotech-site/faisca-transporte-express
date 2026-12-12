@@ -94,6 +94,7 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
   display: flex;
   flex-direction: column;
   justify-content: end;
+  width: 100%;
   aspect-ratio: 1.52;
   padding: 1.25rem;
   background: var(--panel);
@@ -445,7 +446,7 @@ body:has(.intro:not([hidden]), dialog[open], .menu-toggle[aria-expanded="true"])
   .hero-content { padding-top: clamp(1.8rem, 7vw, 2.8rem); }
   .hero-actions .button { font-size: .87rem; }
   .hero-copy { font-size: 1rem; }
-  .quick, .express nav { grid-template-columns: 1fr; }
+  .quick, .express nav { grid-template-columns: minmax(0, 1fr); }
   .quick { gap: 1.5rem; }
   .slice { aspect-ratio: 1.85; min-height: 180px; }
   .slice p { max-width: calc(100% - 3.5rem); }
