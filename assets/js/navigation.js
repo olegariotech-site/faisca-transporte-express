@@ -1,3 +1,4 @@
+import './privacy.js';
 import './whatsapp.js';
 
 const toggle = document.querySelector('.menu-toggle');
