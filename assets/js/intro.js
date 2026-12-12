@@ -1,3 +1,5 @@
+import { skipIntro } from './privacy.js';
+
 const intro = document.querySelector('.intro');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const sessionKey = 'faisca-thunder-seen';
@@ -12,7 +14,7 @@ function alreadyPresented() {
   return false;
 }
 
-if (!location.hash && motion.matches && !alreadyPresented()) {
+if (!skipIntro && !location.hash && motion.matches && !alreadyPresented()) {
   const interaction = new AbortController();
   const options = { signal: interaction.signal, passive: true };
   const dismiss = () => {
