@@ -14,7 +14,8 @@ const profile = document.querySelector('.footer-main a[href^="https://www.instag
 
 // Reuse the approved footer destination. No social embeds or tracking requests.
 if (whatsappLink && 'IntersectionObserver' in window) {
-  const shortcuts = [whatsappLink];
+  const cookie = document.querySelector('.cookie-float');
+  const shortcuts = [whatsappLink, cookie];
   if (profile) {
     const instagram = profile.cloneNode(false);
     instagram.className = 'instagram-float';
@@ -33,27 +34,35 @@ if (whatsappLink && 'IntersectionObserver' in window) {
   );
   // Independent hit areas keep WhatsApp available when only Instagram is obstructed.
   for (const floating of shortcuts) {
-    let observer;
+    const observers = [];
 
     function reserveTouchArea() {
-      observer?.disconnect();
+      for (const observer of observers.splice(0)) observer.disconnect();
+      floating.removeAttribute('data-obscured');
       const { top, right, bottom, left } = floating.getBoundingClientRect();
       const { clientWidth, clientHeight } = document.documentElement;
       const margin = 4;
-      const insets = [top, clientWidth - right, clientHeight - bottom, left];
-      const rootMargin = insets.map(inset => Math.min(0, Math.floor(margin - inset)) + 'px').join(' ');
-      const collisions = new Set();
+      // Try a second position above the lower left corner before hiding the cookie button.
+      observePosition(0, 'data-obscured');
+      if (floating === cookie) observePosition(80, 'data-upper-obscured');
 
-      observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) collisions.add(entry.target);
-          else collisions.delete(entry.target);
+      function observePosition(offset, attribute) {
+        const insets = [top - offset, clientWidth - right, clientHeight - bottom + offset, left];
+        const rootMargin = insets.map(inset => Math.min(0, Math.floor(margin - inset)) + 'px').join(' ');
+        const collisions = new Set();
+
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) collisions.add(entry.target);
+            else collisions.delete(entry.target);
+          }
+          floating.toggleAttribute(attribute, collisions.size > 0);
+        }, { rootMargin });
+
+        observers.push(observer);
+        for (const area of protectedAreas) {
+          if (!shortcuts.includes(area) && !area.closest('.privacy-notice, .privacy-center')) observer.observe(area);
         }
-        floating.toggleAttribute('data-obscured', collisions.size > 0);
-      }, { rootMargin });
-
-      for (const area of protectedAreas) {
-        if (!shortcuts.includes(area)) observer.observe(area);
       }
     }
 

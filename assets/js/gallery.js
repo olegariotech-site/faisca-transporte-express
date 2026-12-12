@@ -12,10 +12,8 @@ function showImage(index) {
   image.src = item.href;
   image.alt = thumbnail.alt;
   const label = item.dataset.caption ?? item.textContent.trim();
-  const category = item.dataset.simulation ?? (item.closest('.vehicle-gallery')
-    ? 'Simulação de personalização visual'
-    : 'Simulação ilustrativa');
-  caption.textContent = `${label} · ${category} · ${currentIndex + 1}/${currentItems.length}`;
+  const note = item.closest('.delivery-grid') ? ' · Simulação ilustrativa' : '';
+  caption.textContent = `${label}${note} · ${currentIndex + 1}/${currentItems.length}`;
 }
 
 function openViewer(items, item, trigger) {

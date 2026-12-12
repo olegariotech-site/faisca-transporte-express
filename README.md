@@ -1,6 +1,6 @@
 # Faísca Transporte Express
 
-OT Transport V0.4 · Electric Performance Experience. Demonstração estática por OLEGARIO TECH.
+OT Transport V0.5.1 · Institutional Signature por OLEGARIO TECH.
 
 ## Revisão local
 
@@ -8,10 +8,12 @@ Execute `python3 -m http.server 8000 --bind 127.0.0.1` na raiz do repositório e
 
 O HTML mantém o conteúdo e as modalidades navegáveis sem JavaScript. A cotação usa JavaScript para montar o resumo em memória, sem armazenamento persistente. Somente a ação de abrir o WhatsApp encaminha ao serviço o texto revisado. Os campos não têm nomes de submissão e o formulário só aparece depois da instalação dos manipuladores.
 
+A central em `assets/js/privacy.js` usa `faisca-privacy-v1` no armazenamento local apenas após ação explícita. A opção de pular a abertura é funcional. Não há integrações de rastreamento. A política está em `privacidade.html#cookies`. A assinatura `ot-brand-credit`, o monograma e a fonte Manrope vêm do projeto Rodrigo Zani (5167200985354ee45a99c6ab5590d807e3a05651).
+
 ## Atualização
 
 - Textos, exemplos de uso e modalidades ficam em `index.html`. Ao incluir uma modalidade, mantenha o mesmo identificador na navegação da garagem, no painel, no CTA e na opção do formulário.
-- Ilustrações e arte conceitual ficam em `assets/media/`. As mídias dos veículos e das entregas desta demonstração são ilustrativas.
+- Ilustrações e arte conceitual ficam em `assets/media/`. Os veículos são da frota confirmada pela direção. A marca foi aplicada digitalmente. A abertura e a capa social são composições e as cenas de coleta e entrega são simuladas.
 - O número em formato E.164 (só dígitos), as mensagens e a geração dos links estão em `assets/js/config.js`. O proprietário deve confirmar a titularidade de `5519989214305` antes da liberação comercial.
 - O arquivo `assets/media/marca/whatsapp-glyph-green.svg` é o **Digital Glyph Green RGB 2026** do [pacote oficial de recursos de marca da Meta](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/), armazenado sem alteração.
 - A abertura reutiliza `faisca-logo-vetorial.svg`, com efeitos nativos e um indicador de sessão que registra apenas se a animação foi exibida.
@@ -52,7 +54,7 @@ A seção empresarial convida a confirmar a viabilidade das coletas. A área de 
 
 Os três painéis usam o mesmo ampliador. Cada miniatura tem um link para o WebP, texto alternativo e legenda. Se mudar a primeira foto, atualize também o link e a imagem em destaque. Para acrescentar uma foto à galeria de entregas, inclua um link com `data-gallery-item`, imagem e legenda. A navegação do ampliador segue a ordem dos links.
 
-A galeria de motos e as quatro imagens de Faísca em Movimento foram preservadas. A identificação de simulação permanece nas galerias até que sejam disponibilizadas fotos documentais homologadas. Ilustrações e mídias da V0.2 continuam no repositório como alternativas.
+A galeria de motos e as quatro imagens de Faísca em Movimento foram preservadas. A identificação de simulação permanece nas cenas de coleta e entrega. Ilustrações e mídias da V0.2 continuam no repositório como alternativas.
 
 ### Origem e tratamento
 
