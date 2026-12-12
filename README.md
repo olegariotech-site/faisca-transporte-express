@@ -1,10 +1,10 @@
 # Faísca Transporte Express
 
-OT Transport V0.3.1 · Thunder Signature. Demonstração estática por OLEGARIO TECH.
+OT Transport V0.4 · Electric Performance Experience. Demonstração estática por OLEGARIO TECH.
 
 ## Revisão local
 
-Sirva os arquivos via HTTP. Para testar o mesmo caminho do GitHub Pages, mantenha o checkout em uma pasta chamada `faisca-transporte-express` e, na pasta pai, execute `python3 -m http.server 8000 --bind 127.0.0.1`. Abra `http://127.0.0.1:8000/faisca-transporte-express/`. A página 404 personalizada está em `404.html`. O roteamento para URLs inexistentes é feito pelo GitHub Pages.
+Execute `python3 -m http.server 8000 --bind 127.0.0.1` na raiz do repositório e abra `http://127.0.0.1:8000/`. A 404 usa caminhos desde a raiz do domínio oficial. O servidor simples permite abrir `/404.html` diretamente. Para validar uma rota inexistente aninhada, use um servidor que entregue esse arquivo com o status 404, como o GitHub Pages.
 
 O HTML mantém o conteúdo e as modalidades navegáveis sem JavaScript. A cotação usa JavaScript para montar o resumo em memória, sem armazenamento persistente. Somente a ação de abrir o WhatsApp encaminha ao serviço o texto revisado. Os campos não têm nomes de submissão e o formulário só aparece depois da instalação dos manipuladores.
 
@@ -12,7 +12,7 @@ O HTML mantém o conteúdo e as modalidades navegáveis sem JavaScript. A cotaç
 
 - Textos, exemplos de uso e modalidades ficam em `index.html`. Ao incluir uma modalidade, mantenha o mesmo identificador na navegação da garagem, no painel, no CTA e na opção do formulário.
 - Ilustrações e arte conceitual ficam em `assets/media/`. As mídias dos veículos e das entregas desta demonstração são ilustrativas.
-- O número institucional em E.164 (só dígitos), as mensagens e a geração dos links estão em `assets/js/config.js`.
+- O número em formato E.164 (só dígitos), as mensagens e a geração dos links estão em `assets/js/config.js`. O proprietário deve confirmar a titularidade de `5519989214305` antes da liberação comercial.
 - O arquivo `assets/media/marca/whatsapp-glyph-green.svg` é o **Digital Glyph Green RGB 2026** do [pacote oficial de recursos de marca da Meta](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/), armazenado sem alteração.
 - A abertura reutiliza `faisca-logo-vetorial.svg`, com efeitos nativos e um indicador de sessão que registra apenas se a animação foi exibida.
 
@@ -34,9 +34,19 @@ Os caminhos abaixo são referências estáticas. Para trocar uma imagem, substit
 | Marca oficial | `assets/media/marca/faisca-logo-vetorial.svg` | Versão vetorial do kit |
 | Identidade social | `assets/media/social/faisca-social-cover.jpg` | 1200 × 630. Atualize a URL absoluta se o endereço de demonstração mudar. |
 
-### Páginas futuras
+### Páginas e cotação
 
-As seções atuais concentram o conteúdo de motoboy, frete com Fiorino e transporte de cargas em Campinas. Quando forem autorizadas páginas próprias, use `/motoboy-campinas/`, `/frete-fiorino-campinas/` e `/transporte-cargas-campinas/` abaixo da base de hospedagem. As páginas podem reutilizar os diretórios de mídia e a folha de estilos. Os painéis atuais mantêm seus endereços de navegação `#moto`, `#fiorino` e `#caminhao`. A indexação e a inclusão em sitemap dependem da liberação de produção.
+Os arquivos `motoboy-campinas.html`, `frete-fiorino-campinas.html` e `transporte-cargas-campinas.html` encaminham à cotação com o identificador público da modalidade na URL. O JavaScript aceita somente valores presentes nas abas. Os links de galeria usam `#moto`, `#fiorino` e `#caminhao`.
+
+A cotação exige apenas cidades de origem e destino e descrição da mercadoria. O valor inicial “Preciso de orientação” permite avançar sem escolher um veículo. A data e os outros detalhes são opcionais. Qualquer edição invalida o resumo. O link com os dados só é montado ao acionar “Abrir no WhatsApp”. Os demais atalhos usam mensagens fixas. Na homologação, intercepte os acessos a `wa.me` localmente, sem enviar pedidos reais.
+
+### Domínio e indexação
+
+O CNAME é `www.faiscatransporteexpress.com.br`. Confira o certificado e o redirecionamento para HTTPS antes da liberação. O `robots.txt` permite a leitura de `noindex,nofollow` nas seis páginas. O sitemap com a página inicial e os três serviços está preparado e ainda não é anunciado no robots. Não o envie aos buscadores até a autorização de indexação. A página 404 deve continuar fora do índice.
+
+### Conteúdo sob consulta
+
+A seção empresarial convida a confirmar a viabilidade das coletas. A área de atendimento é Campinas e região. Só adicione endereço, mapa, avaliações e link para o Perfil da Empresa no Google após confirmar as fontes com o proprietário. Preserve a identificação das simulações visuais.
 
 ### Galerias
 

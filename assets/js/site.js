@@ -1,8 +1,8 @@
 import { whatsappUrl } from './config.js';
 
-import './intro.js';
 import './gallery.js';
-import './whatsapp.js';
+import './navigation.js';
+import './intro.js';
 
 const tabs = [...document.querySelectorAll('[data-vehicle]')];
 const panels = [...document.querySelectorAll('[data-panel]')];
@@ -50,7 +50,10 @@ for (const tab of tabs) {
 
 function selectFromHash() {
   const tab = tabs.find(item => '#' + item.dataset.vehicle === location.hash);
-  if (tab) selectVehicle(tab.dataset.vehicle);
+  if (tab) {
+    selectVehicle(tab.dataset.vehicle);
+    garageControls.scrollIntoView({ block: 'start' });
+  }
 }
 selectVehicle('moto');
 selectFromHash();
@@ -62,6 +65,10 @@ const fields = [
   ['Modalidade', mode],
   ['Cidade de origem', document.querySelector('#origem')],
   ['Cidade de destino', document.querySelector('#destino')],
+  ['Endereço de coleta', document.querySelector('#coleta')],
+  ['Endereço de entrega', document.querySelector('#entrega')],
+  ['Peso aproximado', document.querySelector('#peso')],
+  ['Dimensões aproximadas', document.querySelector('#dimensoes')],
   ['Data desejada', document.querySelector('#data-desejada')],
   ['Descrição da mercadoria', document.querySelector('#mercadoria')],
   ['Observações', document.querySelector('#observacoes')],
@@ -87,6 +94,10 @@ function clearSummary() {
   quoteStatus.textContent = 'Gere um novo resumo após editar os dados.';
 }
 
+// Only the public vehicle identifier may be supplied by a service page.
+const initialMode = new URLSearchParams(location.search).get('modalidade');
+if (tabs.some(tab => tab.dataset.vehicle === initialMode)) mode.value = initialMode;
+
 for (const link of document.querySelectorAll('[data-quote-vehicle]')) {
   link.addEventListener('click', event => {
     event.preventDefault();
@@ -98,17 +109,34 @@ for (const link of document.querySelectorAll('[data-quote-vehicle]')) {
   });
 }
 
-form.addEventListener('input', event => {
-  event.target.setCustomValidity('');
+function setError(field, invalid) {
+  const hint = document.getElementById('erro-' + field.id);
+  if (!hint) return;
+  hint.hidden = !invalid;
+  if (invalid) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+}
+
+function onEdit(event) {
+  setError(event.target, false);
   clearSummary();
-});
+}
+form.addEventListener('input', onEdit);
+form.addEventListener('change', onEdit);
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const blank = fields.find(([, field]) => field.required && !field.value.trim());
-  if (blank) {
-    blank[1].setCustomValidity('Preencha este campo.');
-    form.reportValidity();
+  clearSummary();
+  let firstError;
+  for (const [, field] of fields) {
+    const invalid = !field.validity.valid || (field.required && !field.value.trim());
+    setError(field, invalid);
+    if (invalid && !firstError) firstError = field;
+  }
+  if (firstError) {
+    const group = firstError.closest('details');
+    if (group) group.open = true;
+    firstError.focus();
     return;
   }
 
