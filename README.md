@@ -1,30 +1,30 @@
 # Faísca Transporte Express
 
-OT Transport V0.5.1 · Institutional Signature por OLEGARIO TECH.
+OT Transport V0.6 · Commercial Signature por OLEGARIO TECH.
 
 ## Revisão local
 
 Execute `python3 -m http.server 8000 --bind 127.0.0.1` na raiz do repositório e abra `http://127.0.0.1:8000/`. A 404 usa caminhos desde a raiz do domínio oficial. O servidor simples permite abrir `/404.html` diretamente. Para validar uma rota inexistente aninhada, use um servidor que entregue esse arquivo com o status 404, como o GitHub Pages.
 
-O HTML mantém o conteúdo e as modalidades navegáveis sem JavaScript. A cotação usa JavaScript para montar o resumo em memória, sem armazenamento persistente. Somente a ação de abrir o WhatsApp encaminha ao serviço o texto revisado. Os campos não têm nomes de submissão e o formulário só aparece depois da instalação dos manipuladores.
+O HTML mantém o conteúdo e as modalidades navegáveis sem JavaScript. A cotação usa JavaScript para montar a mensagem em memória, sem armazenamento persistente. Somente a ação de abrir o WhatsApp encaminha ao serviço a solicitação. O visitante revisa e confirma o envio na conversa. Os campos não têm nomes de submissão e o formulário só aparece depois da instalação dos manipuladores.
 
 A central em `assets/js/privacy.js` usa `faisca-privacy-v1` no armazenamento local apenas após ação explícita. A opção de pular a abertura é funcional. Não há integrações de rastreamento. A política está em `privacidade.html#cookies`. A assinatura `ot-brand-credit`, o monograma e a fonte Manrope vêm do projeto Rodrigo Zani (5167200985354ee45a99c6ab5590d807e3a05651).
 
 ## Atualização
 
-- Textos, exemplos de uso e modalidades ficam em `index.html`. Ao incluir uma modalidade, mantenha o mesmo identificador na navegação da garagem, no painel, no CTA e na opção do formulário.
+- Textos, exemplos de uso e modalidades ficam em `index.html`. Ao incluir uma modalidade, mantenha o mesmo identificador na navegação da garagem, no painel e no CTA de cotação.
 - Ilustrações e arte conceitual ficam em `assets/media/`. Os veículos são da frota confirmada pela direção. A marca foi aplicada digitalmente. A abertura e a capa social são composições e as cenas de coleta e entrega são simuladas.
-- O número em formato E.164 (só dígitos), as mensagens e a geração dos links estão em `assets/js/config.js`. O proprietário deve confirmar a titularidade de `5519989214305` antes da liberação comercial.
+- O número em formato E.164 (só dígitos), as mensagens e a geração dos links estão em `assets/js/config.js`. Os links diretos no HTML usam `https://wa.me/5519989214305`.
 - O arquivo `assets/media/marca/whatsapp-glyph-green.svg` é o **Digital Glyph Green RGB 2026** do [pacote oficial de recursos de marca da Meta](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/), armazenado sem alteração.
 - A abertura reutiliza `faisca-logo-vetorial.svg`, com efeitos nativos e um indicador de sessão que registra apenas se a animação foi exibida.
 
 ## Publicação
 
-A branch e a PR servem para revisão. A demonstração no GitHub Pages depende de autorização específica. As páginas usam `noindex,nofollow`. A diretiva é de indexação e não restringe acesso. A versão definitiva depende da homologação dos dados operacionais, da marca e da política de privacidade, além da decisão sobre indexação.
+A V0.6 fica em revisão na branch de trabalho. A V0.5.1 permanece em produção até autorização da direção.
 
-### Mídias substituíveis
+### Mídias preservadas
 
-Os caminhos abaixo são referências estáticas. Para trocar uma imagem, substitua o arquivo correspondente mantendo a proporção do espaço. Se o formato, o caminho ou as dimensões mudarem, atualize também os atributos da imagem em `index.html` e os metadados Open Graph quando aplicável. Mantenha o aviso de imagem ilustrativa até homologar a mídia e seus direitos.
+Os arquivos e as galerias da V0.5.1 permanecem intactos. A V0.6.1 (Real Fleet Gallery) fica reservada à atualização fotográfica após o recebimento e a aprovação dos materiais de Gabriel. Para Utilitários e Vans e furgões, a estrutura permite incluir uma imagem antes de `.slot` e o bloco `.vehicle-gallery` antes de `.vehicle-info` no lugar da orientação complementar. A apresentação textual atual dispensa imagens adicionais.
 
 | Uso | Arquivo | Proporção ou dimensões |
 | --- | --- | --- |
@@ -40,19 +40,19 @@ Os caminhos abaixo são referências estáticas. Para trocar uma imagem, substit
 
 Os arquivos `motoboy-campinas.html`, `frete-fiorino-campinas.html` e `transporte-cargas-campinas.html` encaminham à cotação com o identificador público da modalidade na URL. O JavaScript aceita somente valores presentes nas abas. Os links de galeria usam `#moto`, `#fiorino` e `#caminhao`.
 
-A cotação exige apenas cidades de origem e destino e descrição da mercadoria. O valor inicial “Preciso de orientação” permite avançar sem escolher um veículo. A data e os outros detalhes são opcionais. Qualquer edição invalida o resumo. O link com os dados só é montado ao acionar “Abrir no WhatsApp”. Os demais atalhos usam mensagens fixas. Na homologação, intercepte os acessos a `wa.me` localmente, sem enviar pedidos reais.
+O Smart Quote V2 pede nome para coleta, nome para entrega e descrição da mercadoria. Os dois responsáveis, peso, dimensões e observações são opcionais. Os CTAs específicos identificam o serviço pelo texto da aba, sem criar um campo adicional. O link geral limpa esse contexto. O site não guarda os dados da cotação. Na homologação, intercepte os acessos a `wa.me` localmente, sem enviar pedidos reais.
 
 ### Domínio e indexação
 
-O CNAME é `www.faiscatransporteexpress.com.br`. Confira o certificado e o redirecionamento para HTTPS antes da liberação. O `robots.txt` permite a leitura de `noindex,nofollow` nas seis páginas. O sitemap com a página inicial e os três serviços está preparado e ainda não é anunciado no robots. Não o envie aos buscadores até a autorização de indexação. A página 404 deve continuar fora do índice.
+O CNAME é `www.faiscatransporteexpress.com.br`. A página inicial e os três guias estão no sitemap anunciado em `robots.txt`. Privacidade e 404 permanecem com `noindex,nofollow`.
 
 ### Conteúdo sob consulta
 
-A seção empresarial convida a confirmar a viabilidade das coletas. A área de atendimento é Campinas e região. Só adicione endereço, mapa, avaliações e link para o Perfil da Empresa no Google após confirmar as fontes com o proprietário. Preserve a identificação das simulações visuais.
+A seção empresarial convida a confirmar a viabilidade das coletas. Atendemos Campinas e região e o interior de São Paulo. Outras rotas ficam sob consulta. Só adicione endereço, mapa, avaliações e link para o Perfil da Empresa no Google após confirmar as fontes com o proprietário. Preserve a identificação das simulações visuais.
 
 ### Galerias
 
-Os três painéis usam o mesmo ampliador. Cada miniatura tem um link para o WebP, texto alternativo e legenda. Se mudar a primeira foto, atualize também o link e a imagem em destaque. Para acrescentar uma foto à galeria de entregas, inclua um link com `data-gallery-item`, imagem e legenda. A navegação do ampliador segue a ordem dos links.
+Os três painéis com fotos usam o mesmo ampliador. Cada miniatura tem um link para o WebP, texto alternativo e legenda. Se mudar a primeira foto, atualize também o link e a imagem em destaque. Para acrescentar uma foto à galeria de entregas, inclua um link com `data-gallery-item`, imagem e legenda. A navegação do ampliador segue a ordem dos links.
 
 A galeria de motos e as quatro imagens de Faísca em Movimento foram preservadas. A identificação de simulação permanece nas cenas de coleta e entrega. Ilustrações e mídias da V0.2 continuam no repositório como alternativas.
 
