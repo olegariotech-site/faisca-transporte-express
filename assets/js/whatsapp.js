@@ -28,7 +28,7 @@ if (whatsappLink && 'IntersectionObserver' in window) {
   const protectedAreas = document.querySelectorAll(
     '.header, .quote-grid, .garage-controls, .gallery-stage, ' +
     '.gallery-thumbnails, .delivery-grid, .footer, a, button, summary, input, textarea, select, ' +
-    '.guide, .service-opening .section, .faq, .utility, .vehicle-info, .vehicle-tip, .hero-promise, .hero-copy, .business .section-copy, ' +
+    '.guide, .service-opening .section, .faq, .utility, .vehicle-info, .gallery-bar, .hero-promise, .hero-copy, .business .section-copy, ' +
     '.business ul, .flow li, .slice p, .section-copy, .gallery-note, h1, h2, h3'
   );
   // Independent hit areas keep WhatsApp available when only Instagram is obstructed.

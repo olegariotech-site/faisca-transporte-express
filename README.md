@@ -1,6 +1,6 @@
 # Faísca Transporte Express
 
-OT Transport V0.6 · Commercial Signature por OLEGARIO TECH.
+OT Transport V0.6.1 · Real Fleet Signature por OLEGARIO TECH.
 
 ## Revisão local
 
@@ -13,32 +13,30 @@ A central em `assets/js/privacy.js` usa `faisca-privacy-v1` no armazenamento loc
 ## Atualização
 
 - Textos, exemplos de uso e modalidades ficam em `index.html`. Ao incluir uma modalidade, mantenha o mesmo identificador na navegação da garagem, no painel e no CTA de cotação.
-- Ilustrações e arte conceitual ficam em `assets/media/`. Os veículos são da frota confirmada pela direção. A marca foi aplicada digitalmente. A abertura e a capa social são composições e as cenas de coleta e entrega são simuladas.
+- As fotografias das operações ficam em `assets/images/galeria/`. Os WebP recebidos já incluem o tratamento visual e a personalização digital da marca. As panorâmicas do topo, a abertura, a capa social e as mídias históricas ficam em `assets/media/`.
 - O número em formato E.164 (só dígitos), as mensagens e a geração dos links estão em `assets/js/config.js`. Os links diretos no HTML usam `https://wa.me/5519989214305`.
 - O arquivo `assets/media/marca/whatsapp-glyph-green.svg` é o **Digital Glyph Green RGB 2026** do [pacote oficial de recursos de marca da Meta](https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/), armazenado sem alteração.
 - A abertura reutiliza `faisca-logo-vetorial.svg`, com efeitos nativos e um indicador de sessão que registra apenas se a animação foi exibida.
 
 ## Publicação
 
-A V0.6 fica em revisão na branch de trabalho. A V0.5.1 permanece em produção até autorização da direção.
+A V0.6.1 está em revisão na PR #8 em rascunho. A V0.5.1 permanece em produção até a auditoria independente e a autorização da direção.
 
-### Mídias preservadas
+### Acervo da V0.6.1
 
-Os arquivos e as galerias da V0.5.1 permanecem intactos. A V0.6.1 (Real Fleet Gallery) fica reservada à atualização fotográfica após o recebimento e a aprovação dos materiais de Gabriel. Para Utilitários e Vans e furgões, a estrutura permite incluir uma imagem antes de `.slot` e o bloco `.vehicle-gallery` antes de `.vehicle-info` no lugar da orientação complementar. A apresentação textual atual dispensa imagens adicionais.
+| Modalidade | Pasta em `assets/images/galeria/` | Fotos | Capa |
+| --- | --- | ---: | --- |
+| Motoboy | `motoboy` | 6 | 02 · Moto para entregas urbanas |
+| Utilitários | `utilitarios` | 3 | 38 · Utilitário com baú |
+| Fiorino | `fiorino` | 2 | 33 · Fiorino de frente |
+| Vans e furgões | `vans-furgoes` | 3 | 37 · Furgão de carga |
+| Caminhões | `caminhoes` | 17 | 04 · Carga industrial |
 
-| Uso | Arquivo | Proporção ou dimensões |
-| --- | --- | --- |
-| Hero desktop | `assets/media/hero/hero-faisca-desktop.webp` | 1602 × 534. Reserve a esquerda para texto e CTAs. |
-| Hero compacto | `assets/media/hero/hero-faisca-mobile.webp` | 800 × 382. Mantenha as três modalidades no enquadramento. |
-| Moto | `assets/media/moto/moto-*-personalizada.webp` | Três imagens da V0.2 |
-| Fiorino | `assets/media/fiorino/*.webp` | 960 × 640. Exterior e compartimento de carga. |
-| Caminhões | `assets/media/caminhoes/*.webp` | 960 × 640. Estrada, galpão e detalhe lateral. |
-| Marca oficial | `assets/media/marca/faisca-logo-vetorial.svg` | Versão vetorial do kit |
-| Identidade social | `assets/media/social/faisca-social-cover.jpg` | 1200 × 630. Atualize a URL absoluta se o endereço de demonstração mudar. |
+Na raiz do projeto, rode `sha256sum -c .github/qa/v061/SHA256SUMS` para conferir as 31 fotos recebidas. O manifesto de `v06` continua disponível para conferir as mídias anteriores. As quatro cenas de “Da coleta à entrega” usam as fotos 32, 03, 31 e 16. A seção empresarial usa a 06. São reutilizações dos mesmos arquivos.
 
 ### Páginas e cotação
 
-Os arquivos `motoboy-campinas.html`, `frete-fiorino-campinas.html` e `transporte-cargas-campinas.html` encaminham à cotação com o identificador público da modalidade na URL. O JavaScript aceita somente valores presentes nas abas. Os links de galeria usam `#moto`, `#fiorino` e `#caminhao`.
+Os arquivos `motoboy-campinas.html`, `frete-fiorino-campinas.html` e `transporte-cargas-campinas.html` encaminham à cotação com o identificador público da modalidade na URL. O JavaScript aceita somente valores presentes nas abas. Os links de galeria usam `#moto`, `#utilitarios`, `#fiorino`, `#vans` e `#caminhao`.
 
 O Smart Quote V2 pede nome para coleta, nome para entrega e descrição da mercadoria. Os dois responsáveis, peso, dimensões e observações são opcionais. Os CTAs específicos identificam o serviço pelo texto da aba, sem criar um campo adicional. O link geral limpa esse contexto. O site não guarda os dados da cotação. Na homologação, intercepte os acessos a `wa.me` localmente, sem enviar pedidos reais.
 
@@ -48,15 +46,17 @@ O CNAME é `www.faiscatransporteexpress.com.br`. A página inicial e os três gu
 
 ### Conteúdo sob consulta
 
-A seção empresarial convida a confirmar a viabilidade das coletas. Atendemos Campinas e região e o interior de São Paulo. Outras rotas ficam sob consulta. Só adicione endereço, mapa, avaliações e link para o Perfil da Empresa no Google após confirmar as fontes com o proprietário. Preserve a identificação das simulações visuais.
+A seção empresarial convida a confirmar a viabilidade das coletas. Atendemos Campinas e região e o interior de São Paulo. Outras rotas ficam sob consulta. Só adicione endereço, mapa, avaliações e link para o Perfil da Empresa no Google após confirmar as fontes com o proprietário. Preserve a distinção entre composição panorâmica e registro de operação com aplicação digital da marca.
 
 ### Galerias
 
-Os três painéis com fotos usam o mesmo ampliador. Cada miniatura tem um link para o WebP, texto alternativo e legenda. Se mudar a primeira foto, atualize também o link e a imagem em destaque. Para acrescentar uma foto à galeria de entregas, inclua um link com `data-gallery-item`, imagem e legenda. A navegação do ampliador segue a ordem dos links.
+Os cinco painéis compartilham `assets/js/gallery.js`. As miniaturas apontam para os arquivos originais. Cada link usa `data-gallery-item`, `data-caption`, imagem com dimensões intrínsecas e texto alternativo. A ordem do HTML determina a sequência. Se a primeira foto mudar, atualize também a imagem de destaque, o link de ampliação e o cartão da modalidade.
 
-A galeria de motos e as quatro imagens de Faísca em Movimento foram preservadas. A identificação de simulação permanece nas cenas de coleta e entrega. Ilustrações e mídias da V0.2 continuam no repositório como alternativas.
+As setas, Home e End funcionam com o foco dentro da galeria ou do ampliador. No celular, deslize para os lados sobre a imagem. Ao fechar o ampliador com Escape ou com o botão, a galeria mantém a última seleção e devolve o foco ao controle que a abriu.
 
-### Origem e tratamento
+### Histórico das composições
+
+As galerias e os guias da V0.6.1 usam o novo acervo da Faísca. Os arquivos ilustrativos da tabela abaixo permanecem no repositório para preservar o histórico. A panorâmica do topo e a capa social ainda utilizam composições.
 
 A origem das referências de Fiorino e caminhão é o [projeto K.L. Transporte Express, branch site-v1](https://github.com/olegariotech-site/kl-transporte-express/tree/15d97fd4a6675deaa6ad906af9241b3adea101a8/assets/images/frota). Os arquivos abaixo são derivados ilustrativos. Os registros de referência da K.L. foram preservados no repositório de origem.
 
@@ -69,4 +69,4 @@ A origem das referências de Fiorino e caminhão é o [projeto K.L. Transporte E
 | `assets/media/caminhoes/carreta-lateral.webp` | `caminhoes/kl-caminhao-carga-lona-noturna.webp` | Detalhe lateral, enquadramento e gradação de cores |
 | Heroes e capa social | Exterior da Fiorino, caminhão na estrada e moto existente da Faísca | Composição ilustrativa, enquadramentos específicos e logo vetorial oficial na capa |
 
-As simulações de adesivagem da V0.3 usam a marca oficial Electric Signature em emblemas circulares azul-marinho. O tratamento foi localizado no baú das motos e nas portas da Fiorino e dos caminhões. As vistas de carga e as quatro imagens da seção Faísca em Movimento conservam o material já aprovado.
+As simulações de adesivagem da V0.3 usam a marca oficial Electric Signature em emblemas circulares azul-marinho. O tratamento foi localizado no baú das motos e nas portas da Fiorino e dos caminhões.
