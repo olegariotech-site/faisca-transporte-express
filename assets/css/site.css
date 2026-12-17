@@ -121,7 +121,6 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
 .quick article:first-child img { object-position: 50% 52%; }
 .slice h3 { width: fit-content; font-weight: 660; font-size: clamp(1.16rem, 1.5vw, 1.45rem); letter-spacing: -.035em; }
 .slice p { flex: 1; color: #d2def1; font-size: .88rem; margin-top: .35rem; line-height: 1.4; padding-right: .25rem; }
-.slot { position: absolute; top: 0; left: 0; padding: .4em 1.35em .4em .8em; font: italic 800 1.1rem/1.1 ui-monospace, monospace; letter-spacing: .07em; background: var(--cyan); color: var(--deep); clip-path: polygon(0 0, 100% 0, 76% 100%, 0 100%); }
 .slice-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .15rem .2rem; border-bottom: 1px solid var(--line); }
 .slice-actions a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; text-underline-offset: .24em; font-size: .9rem; color: var(--silver); }
 .slice-actions a:first-child { color: var(--ice); font-weight: 700; text-decoration: none; }
@@ -165,7 +164,6 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
 .vehicle[role] { animation: panel-in .24s ease-out both; }
 .vehicle + .vehicle:not([role]) { margin-top: .8rem; }
 .vehicle-info { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .9rem; padding: clamp(1.5rem, 3.6vw, 3.75rem); background: linear-gradient(120deg, #0c1c39, #070e20 88%); }
-.vehicle-info .section-label { margin: 0; }
 .detail-link { color: var(--silver); font-size: .9rem; text-underline-offset: .25em; }
 .detail-link:hover { color: var(--ice); }
 .vehicle-info h3 { font-weight: 520; font-size: clamp(2.25rem, 3.5vw, 3.5rem); color: var(--vehicle-color); }
@@ -266,7 +264,9 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
 .gallery-thumbnails a:hover, .gallery-thumbnails a:focus-visible, .gallery-thumbnails [aria-current="true"] { border-color: var(--cyan); opacity: 1; }
 .gallery-thumbnails img { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
 .gallery-note { color: var(--silver); font-size: .84rem; }
-.fleet-note, .service-grid figcaption { margin-top: .85rem; }
+.business-credit { position: absolute; bottom: .6rem; right: 1rem; padding: .15rem .45rem; background: #050918df; font-size: .75rem; }
+.hero-credit { position: absolute; bottom: .5rem; right: 10%; font-size: .75rem; }
+.photo-credit, .service-grid figcaption { display: block; margin-top: .85rem; }
 #moto .gallery-stage img { aspect-ratio: 3 / 4; }
 #fiorino .gallery-stage img, #utilitarios .gallery-stage img { aspect-ratio: 1.5; }
 @media (min-width: 851px) {
@@ -356,7 +356,6 @@ summary:hover { color: var(--ice); }
 .contact { display: grid; grid-template-columns: 1.5fr 1fr auto; align-items: center; gap: 2rem; }
 .contact-actions { flex-direction: column; }
 .route-art { width: 100%; color: var(--cyan); filter: drop-shadow(0 0 8px #00c8ff52); }
-.media-note { font-size: .8rem; padding-bottom: 1.5rem; }
 .contact-actions { margin-top: 0; }
 .contact .section-copy { max-width: 44ch; }
 .contact .text-link { margin-top: .65rem; }
