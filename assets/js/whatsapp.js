@@ -13,23 +13,22 @@ const whatsappLink = document.querySelector('.whatsapp-float');
 const profile = document.querySelector('.footer-main a[href^="https://www.instagram.com/"]');
 
 // Reuse the approved footer destination. No social embeds or tracking requests.
+if (whatsappLink && profile) {
+  const instagram = profile.cloneNode(false);
+  instagram.className = 'instagram-float';
+  instagram.setAttribute('aria-label', 'Instagram da Faísca (abre em nova aba)');
+  instagram.target = '_blank';
+  instagram.rel = 'noopener noreferrer';
+  whatsappLink.after(instagram);
+}
+
 if (whatsappLink && 'IntersectionObserver' in window) {
   const cookie = document.querySelector('.cookie-float');
-  const shortcuts = [whatsappLink, cookie];
-  if (profile) {
-    const instagram = profile.cloneNode(false);
-    instagram.className = 'instagram-float';
-    instagram.setAttribute('aria-label', 'Instagram da Faísca (abre em nova aba)');
-    instagram.target = '_blank';
-    instagram.rel = 'noopener noreferrer';
-    whatsappLink.after(instagram);
-    shortcuts.push(instagram);
-  }
-
+  const shortcuts = [whatsappLink, cookie, document.querySelector('.instagram-float')].filter(Boolean);
   const protectedAreas = document.querySelectorAll(
     '.header, .quote-grid, .garage-controls, .gallery-stage, ' +
     '.gallery-thumbnails, .delivery-grid, .footer, a, button, summary, input, textarea, select, ' +
-    '.guide, .service-opening .section, .faq, .utility, .vehicle-info, .business .section-copy, ' +
+    '.guide, .service-opening .section, .faq, .utility, .vehicle-info, .gallery-bar, .hero-promise, .hero-copy, .business .section-copy, ' +
     '.business ul, .flow li, .slice p, .section-copy, .gallery-note, h1, h2, h3'
   );
   // Independent hit areas keep WhatsApp available when only Instagram is obstructed.

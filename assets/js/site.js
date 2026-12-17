@@ -55,12 +55,14 @@ function selectFromHash() {
     garageControls.scrollIntoView({ block: 'start' });
   }
 }
-selectVehicle('moto');
+const initialMode = new URLSearchParams(location.search).get('modalidade');
+selectVehicle(tabs.some(tab => tab.dataset.vehicle === initialMode) ? initialMode : 'moto');
 selectFromHash();
 window.addEventListener('hashchange', selectFromHash);
 
 // Reopening the same fragment after switching tabs does not fire hashchange.
-for (const link of document.querySelectorAll('.quick a:not([data-quote-vehicle])')) {
+for (const link of document.querySelectorAll('.quick a, .footer-main a')) {
+  if (!tabs.some(tab => tab.hash === link.hash)) continue;
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -81,49 +83,23 @@ if (flow && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-mot
 }
 
 const form = document.querySelector('#quote-form');
-const mode = document.querySelector('#modalidade');
-const fields = [
-  ['Modalidade', mode],
-  ['Cidade de origem', document.querySelector('#origem')],
-  ['Cidade de destino', document.querySelector('#destino')],
-  ['Endereço de coleta', document.querySelector('#coleta')],
-  ['Endereço de entrega', document.querySelector('#entrega')],
-  ['Peso aproximado', document.querySelector('#peso')],
-  ['Dimensões aproximadas', document.querySelector('#dimensoes')],
-  ['Data desejada', document.querySelector('#data-desejada')],
-  ['Descrição da mercadoria', document.querySelector('#mercadoria')],
-  ['Observações', document.querySelector('#observacoes')],
-];
+const fields = [...form.querySelectorAll('input, textarea')];
+const context = document.querySelector('#quote-context');
+const defaultContext = context.textContent;
+let service = '';
 
-const summaryData = document.querySelector('#summary-data');
-const summaryTitle = document.querySelector('#summary-title');
-const placeholder = document.querySelector('#summary-placeholder');
-const quoteStatus = document.querySelector('#quote-status');
-const copyButton = document.querySelector('#copy-quote');
-const whatsappButton = document.querySelector('#whatsapp-quote');
-let summary = '';
-
-function clearSummary() {
-  if (!summary) return;
-
-  summary = '';
-  summaryData.replaceChildren();
-  summaryData.hidden = true;
-  placeholder.hidden = false;
-  copyButton.hidden = true;
-  whatsappButton.disabled = true;
-  quoteStatus.textContent = 'Gere um novo resumo após editar os dados.';
+// Only a named service link can add context. Never echo arbitrary query text.
+function setService(id) {
+  service = tabs.find(tab => tab.dataset.vehicle === id)?.textContent.trim() || '';
+  context.textContent = service ? 'Cotação · ' + service : defaultContext;
 }
 
-// Only the public vehicle identifier may be supplied by a service page.
-const initialMode = new URLSearchParams(location.search).get('modalidade');
-if (tabs.some(tab => tab.dataset.vehicle === initialMode)) mode.value = initialMode;
-
-for (const link of document.querySelectorAll('[data-quote-vehicle]')) {
+if (location.hash === '#cotacao') setService(initialMode);
+for (const link of document.querySelectorAll('a[href="#cotacao"]')) {
   link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    mode.value = link.dataset.quoteVehicle;
-    clearSummary();
+    setService(link.dataset.quoteVehicle);
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     document.querySelector('#quote-title').focus({ preventScroll: true });
     document.querySelector('#cotacao').scrollIntoView();
@@ -138,79 +114,34 @@ function setError(field, invalid) {
   else field.removeAttribute('aria-invalid');
 }
 
-function onEdit(event) {
-  setError(event.target, false);
-  clearSummary();
-}
-form.addEventListener('input', onEdit);
-form.addEventListener('change', onEdit);
+form.addEventListener('input', event => setError(event.target, false));
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  clearSummary();
   let firstError;
-  for (const [, field] of fields) {
-    const invalid = !field.validity.valid || (field.required && !field.value.trim());
+  const lines = [];
+  for (const field of fields) {
+    const value = field.value.trim();
+    const invalid = !field.validity.valid || (field.required && !value);
     setError(field, invalid);
     if (invalid && !firstError) firstError = field;
+    if (value) {
+      const label = field.labels[0].firstChild.textContent.trim();
+      lines.push(label + ': ' + value);
+    }
   }
   if (firstError) {
-    const group = firstError.closest('details');
-    if (group) group.open = true;
     firstError.focus();
     return;
   }
 
-  const entries = fields.map(([label, field]) => {
-    let value = field.value.trim();
-    if (field === mode) value = mode.selectedOptions[0].textContent;
-    if (field.type === 'date') value = value.split('-').reverse().join('/');
-    return [label, value];
-  }).filter(([, value]) => value);
-
-  summaryData.replaceChildren();
-  for (const [label, value] of entries) {
-    const term = document.createElement('dt');
-    const description = document.createElement('dd');
-    term.textContent = label;
-    description.textContent = value;
-    summaryData.append(term, description);
-  }
-
-  summary = [
+  const message = [
     'Olá, Faísca Transporte Express!',
-    'Gostaria de solicitar uma cotação pelo site.',
-    entries.map(([label, value]) => label + ': ' + value).join('\n'),
-    'Aguardo retorno sobre disponibilidade e orçamento. Obrigado!',
+    service ? 'Gostaria de solicitar uma cotação para ' + service + '.' : 'Gostaria de solicitar uma cotação de transporte.',
+    lines.join('\n'),
+    'Por favor, informem o valor e a disponibilidade. Agradeço o atendimento!',
   ].join('\n\n');
-  placeholder.hidden = true;
-  summaryData.hidden = false;
-  copyButton.hidden = false;
-  whatsappButton.disabled = false;
-  quoteStatus.textContent = 'Resumo pronto para revisão.';
-  summaryTitle.focus();
-});
-
-copyButton.addEventListener('click', async () => {
-  if (!summary) return;
-
-  const text = summary;
-  try {
-    await navigator.clipboard.writeText(text);
-    if (summary === text) quoteStatus.textContent = 'Resumo copiado.';
-  } catch {
-    if (summary !== text) return;
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(summaryData);
-    selection.removeAllRanges();
-    selection.addRange(range);
-    quoteStatus.textContent = 'Resumo selecionado. Use o comando de copiar do seu dispositivo.';
-  }
-});
-
-whatsappButton.addEventListener('click', () => {
-  if (summary) window.open(whatsappUrl(summary), '_blank', 'noopener,noreferrer');
+  window.open(whatsappUrl(message), '_blank', 'noopener,noreferrer');
 });
 
 document.querySelector('#quote-fallback').hidden = true;
