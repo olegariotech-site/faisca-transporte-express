@@ -264,9 +264,6 @@ h3 { font-size: 1.26rem; line-height: 1.15; letter-spacing: -.024em; }
 .gallery-thumbnails a:hover, .gallery-thumbnails a:focus-visible, .gallery-thumbnails [aria-current="true"] { border-color: var(--cyan); opacity: 1; }
 .gallery-thumbnails img { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; }
 .gallery-note { color: var(--silver); font-size: .84rem; }
-.business-credit { position: absolute; bottom: .6rem; right: 1rem; padding: .15rem .45rem; background: #050918df; font-size: .75rem; }
-.hero-credit { position: absolute; bottom: .5rem; right: 10%; font-size: .75rem; }
-.photo-credit, .service-grid figcaption { display: block; margin-top: .85rem; }
 #moto .gallery-stage img { aspect-ratio: 3 / 4; }
 #fiorino .gallery-stage img, #utilitarios .gallery-stage img { aspect-ratio: 1.5; }
 @media (min-width: 851px) {
@@ -324,7 +321,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .form { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.25rem; }
 .field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
 .form-actions { display: grid; justify-items: start; gap: .75rem; }
-.form-actions p { font-size: .86rem; color: var(--silver); }
 .field label { flex: 1; font-size: .9rem; font-weight: 680; }
 .field label span { color: var(--silver); font-weight: 450; }
 .field input, .field textarea { display: block; width: 100%; min-width: 0; min-height: 44px; appearance: auto; color: var(--white); background: #0c1930; border: 1px solid #657892; border-radius: 4px; padding: .55rem .65rem; font-size: 1rem; }
